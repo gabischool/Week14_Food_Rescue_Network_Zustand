@@ -1,6 +1,7 @@
-import { useParams, Link } from "react-router-dom";
+  import { useParams, Link } from "react-router-dom";
+ import { useListingsStore } from "../store/useListingsStore.js";
 // TODO: read from the store instead of props.
-// import { useListingsStore } from "../store/useListingsStore.js";
+//
 
 // Same refactor as the board: this page gets `listings` and `status` as PROPS
 // today. Read them from the store instead:
@@ -8,18 +9,25 @@ import { useParams, Link } from "react-router-dom";
 //   2. Add:  const listings = useListingsStore((state) => state.listings);
 //            const status   = useListingsStore((state) => state.status);
 // Everything else (useParams + the loading → not-found → record guards) stays.
-function ListingDetailPage({ listings, status }) {
+function ListingDetailPage(){
+ const listings = useListingsStore((state) => state.listings);
+ const status   = useListingsStore((state) => state.status);
   const { listingId } = useParams();
 
+//   console.log("listingId:", listingId, "| type:", typeof listingId);
+// console.log("listings:", listings);
+// console.log("ids:", listings.map((item) => `${item.id} (${typeof item.id})`));
   if (status === "loading") {
+
+
     return (
       <main className="detail">
         <p className="board-state">Loading…</p>
       </main>
     );
-  }
+  };
 
-  const listing = listings.find((item) => item.id === listingId);
+  const listing = listings.find((item) => String(item.id) === listingId);
 
   if (!listing) {
     return (
@@ -56,5 +64,5 @@ function ListingDetailPage({ listings, status }) {
     </main>
   );
 }
+export default ListingDetailPage
 
-export default ListingDetailPage;
