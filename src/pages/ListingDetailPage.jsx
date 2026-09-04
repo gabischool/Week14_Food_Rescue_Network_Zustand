@@ -1,16 +1,18 @@
 import { useParams, Link } from "react-router-dom";
-// TODO: read from the store instead of props.
-// import { useListingsStore } from "../store/useListingsStore.js";
+import {useListingsStore} from "../store/useListingsStore.js";
 
+// TODO: read from the store instead of props.
 // Same refactor as the board: this page gets `listings` and `status` as PROPS
 // today. Read them from the store instead:
 //   1. Remove the { listings, status } props from the line below.
 //   2. Add:  const listings = useListingsStore((state) => state.listings);
 //            const status   = useListingsStore((state) => state.status);
 // Everything else (useParams + the loading → not-found → record guards) stays.
-function ListingDetailPage({ listings, status }) {
+ export default function ListingDetailPage() {
   const { listingId } = useParams();
-
+  const listings=useListingsStore((state)=> state.listings);
+  const status=useListingsStore((state) => state.status);
+  
   if (status === "loading") {
     return (
       <main className="detail">
@@ -57,4 +59,3 @@ function ListingDetailPage({ listings, status }) {
   );
 }
 
-export default ListingDetailPage;

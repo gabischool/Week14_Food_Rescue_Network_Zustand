@@ -1,13 +1,16 @@
 import FoodListingList from "../components/FoodListingList.jsx";
-// TODO: read from the store instead of props.
-// import { useListingsStore } from "../store/useListingsStore.js";
+import {useListingsStore} from "../store/useListingsStore.js";
 
+// TODO: read from the store instead of props.
+//import { useListingsStore} from "../store/useListingsStore.js";
 // Right now this page receives `listings` and `status` as PROPS from App.
 // Refactor it to read them from the store instead:
 //   1. Remove the { listings, status } props from the line below.
 //   2. Add:  const listings = useListingsStore((state) => state.listings);
 //            const status   = useListingsStore((state) => state.status);
-function BoardPage({ listings, status }) {
+function BoardPage() {
+  const listings= useListingsStore((state)=> state.listings);
+  const status =useListingsStore((state) => state.status);
   return (
     <div className="board">
       <header className="board-header">
