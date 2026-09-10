@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useListingsStore } from "../store/useListingsStore.js"
 // TODO: read from the store instead of props.
 // import { useListingsStore } from "../store/useListingsStore.js";
 
@@ -8,7 +9,11 @@ import { useParams, Link } from "react-router-dom";
 //   2. Add:  const listings = useListingsStore((state) => state.listings);
 //            const status   = useListingsStore((state) => state.status);
 // Everything else (useParams + the loading → not-found → record guards) stays.
-function ListingDetailPage({ listings, status }) {
+function ListingDetailPage() {
+
+
+  const listings = useListingsStore((state) => state.listings);
+  const status   = useListingsStore((state) => state.status);
   const { listingId } = useParams();
 
   if (status === "loading") {
