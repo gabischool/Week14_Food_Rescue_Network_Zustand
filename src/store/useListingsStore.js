@@ -8,7 +8,20 @@ export const useListingsStore = create((set) => ({
   status: "loading", // "loading" | "success" | "error"
 
   // ---- action: YOUR JOB ----
-  // Add loadListings here: move the fetch out of App.jsx's useEffect into this
-  // function, and use set({ ... }) in place of setListings / setStatus.
-  // loadListings: async () => { ... },
+  loadListings: async () => {
+    try {
+      const data = await getFoodListings();
+      set({ listings: data, status: "success" });
+
+      set({
+        listings: data,
+        status: "success",
+      });
+    } catch (error) {
+      set({
+        status: "error",
+      });
+    }
+  },
+
 }));
